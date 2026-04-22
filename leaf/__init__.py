@@ -67,20 +67,11 @@ class Parser(object):
 
     def _wrap_result(self, func):
         """ Wrap result in Parser instance """
-        def wrapper(*args):
-            result = func(*args)
-            if hasattr(result, '__iter__') and not isinstance(result, etree._Element):
-                return [self._wrap_element(element) for element in result]
-            else:
-                return self._wrap_element(result)
-        return wrapper
+        pass
 
     def _wrap_element(self, result):
         """ Wrap single element in Parser instance """
-        if isinstance(result, lxml.html.HtmlElement):
-            return Parser(result)
-        else:
-            return result
+        pass
 
     def __getattr__(self, name):
         """  Nice attribution getter modification """
